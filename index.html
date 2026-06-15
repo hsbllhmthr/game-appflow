@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — Legend Of X</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1 class="sidebar-title">The People's Assembly</h1>
+  </div>
+  
+  <nav class="sidebar-menu">
+    <!-- Chapter 1: Awakening -->
+    <div class="menu-group open" id="group-1">
+      <div class="menu-item" onclick="toggleGroup(1)">
+        <span class="menu-label">Chapter 1: Awakening</span>
+        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </div>
+      <div class="sub-menu">
+        <a class="sub-item active" onclick="showPage(1)"><span class="menu-label">Part 1: Landing Page</span></a>
+        <a class="sub-item" onclick="showPage(2)"><span class="menu-label">Part 2: Create Room</span></a>
+        <a class="sub-item" onclick="showPage(3)"><span class="menu-label">Part 3: Join Room</span></a>
+        <a class="sub-item" onclick="showPage(4)"><span class="menu-label">Part 4: Lobby</span></a>
+        <a class="sub-item" onclick="showPage(5)"><span class="menu-label">Part 5: Role Reveal</span></a>
+        <a class="sub-item" onclick="showPage(6)"><span class="menu-label">Part 6: Scenario</span></a>
+        <a class="sub-item" onclick="showPage(7)"><span class="menu-label">Part 7: Discussion Timer</span></a>
+        <a class="sub-item" onclick="showPage(8)"><span class="menu-label">Part 8: Voting Page</span></a>
+      </div>
+    </div>
+
+    <!-- Other Chapters -->
+    <div class="menu-group" id="group-2">
+      <div class="menu-item" onclick="showPage(9)">
+        <span class="menu-label">Chapter 2: Mayor Decision</span>
+      </div>
+    </div>
+    <div class="menu-group" id="group-3">
+      <div class="menu-item" onclick="showPage(10)">
+        <span class="menu-label">Chapter 3: Outcome</span>
+      </div>
+    </div>
+    <div class="menu-group" id="group-4">
+      <div class="menu-item" onclick="showPage(11)">
+        <span class="menu-label">Chapter 4: City Dashboard</span>
+      </div>
+    </div>
+    <div class="menu-group" id="group-5">
+      <div class="menu-item" onclick="showPage(12)">
+        <span class="menu-label">Chapter 5: Final Reflection</span>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<main class="main-wrapper">
+  <div class="pages-container">
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="page active" data-page="1">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <div style="display:flex; justify-content:flex-end;"><span class="wf-solid" style="font-size:10px; padding:3px 6px;">EN · ID · TH</span></div>
+          <p class="wf-eyebrow" style="text-align:center; margin-top:8px;">Civic Education Simulation</p>
+          <p class="wf-title" style="text-align:center; font-size:22px;">THE PEOPLE'S ASSEMBLY</p>
+          <p class="wf-sub" style="text-align:center;">"Who Matters the Most?"</p>
+          <div class="wf-box" style="text-align:center; margin-top:4px;">A city governance simulation — discuss, vote, and see the impact on your city.</div>
+          <div style="height:8px;"></div>
+          <div class="wf-btn-primary">Create Room (Facilitator)</div>
+          <div style="height:0px;"></div>
+          <div class="wf-btn">Join Room (Player)</div>
+          <p class="small" style="text-align:center; margin-top:8px; font-size:10px;">No account or login needed</p>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>1. Landing Page</h2><span class="badge badge-shared">Entry Point — All Users</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Two entry paths: <b>Facilitator → Create Room Page (2)</b>, <b>Player → Join Room Page (3)</b>.</li>
+          <li>Language selection (EN/ID/TH) should be stored (localStorage) and applied to all subsequent screens.</li>
+          <li>No account/login system — per "Not Required" requirement.</li>
+          <li>Page is static, no Socket.io connection needed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div class="page" data-page="2">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title">Create New Session</p>
+          <div class="wf-box" style="text-align:center;">
+            <div class="small" style="font-size:10px;">ROOM CODE</div>
+            <div style="font-size:24px; font-weight:800; letter-spacing:.05em; color:var(--ink);">GOV-4821</div>
+            <div class="wf-row" style="margin-top:6px;">
+              <div class="wf-solid" style="text-align:center; font-size:11px;">Copy Code</div>
+              <div class="wf-solid" style="text-align:center; font-size:11px;">[ QR Code ]</div>
+            </div>
+          </div>
+          <p class="wf-eyebrow">Players Joined <span class="progress-pill">5 / 12 · min 8</span></p>
+          <div class="wf-box">
+            🇮🇩 Andi Pratama&nbsp;&nbsp;&nbsp;✕<br>
+            🇹🇭 Kanya S.&nbsp;&nbsp;&nbsp;✕<br>
+            🇲🇾 Hafiz R.&nbsp;&nbsp;&nbsp;✕<br>
+            🇵🇭 Maria L.&nbsp;&nbsp;&nbsp;✕<br>
+            🇻🇳 Linh T.&nbsp;&nbsp;&nbsp;✕
+          </div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-btn-disabled">Start Session</div>
+            <p class="small" style="margin:0;">Waiting for at least 8 players (currently 5/8).</p>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>2. Create Room Page</h2><span class="badge badge-facilitator">Facilitator Only</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Room Code format <b>GOV-####</b>, random 4 digits, unique among active rooms.</li>
+          <li>Real-time player list via <b>Socket.io</b> on every join/leave from Lobby.</li>
+          <li>"Start Session" button disabled until 8–12 players (as per Role Distribution Table).</li>
+          <li>When "Start Session" is pressed → system runs role assignment (random, as per distribution table) → all clients are redirected to <b>Role Reveal Page (5)</b>.</li>
+          <li>Desktop version can display QR + player list side-by-side (2 columns).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 3 ================= -->
+    <div class="page" data-page="3">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title">Join Session</p>
+          <p class="wf-sub">Enter room code from facilitator</p>
+          <div class="wf-solid">Room Code &nbsp; <span class="small">e.g. GOV-4821</span></div>
+          <div class="wf-solid">Full Name &nbsp; <span class="small">e.g. Andi Pratama</span></div>
+          <div class="wf-solid">Country &nbsp; <span class="small">▾ Select country (flag)</span></div>
+          <p class="small">In-game Display Name will be taken from Full Name.</p>
+          <div class="wf-btn-primary">Join Room</div>
+          <div class="wf-box" style="border-color:var(--danger); color:var(--danger);">
+            ⚠ Example error: 'Room not found' / 'Name already taken in this room'
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>3. Join Room Page</h2><span class="badge badge-player">Player Entry</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Validation: Room Code must be active; Full Name unique (case-insensitive) within 1 room.</li>
+          <li><b>Reconnection rule:</b> Same Room Code + Full Name in an active session = rejoin, state restored (as per last page / current phase).</li>
+          <li>Country dropdown determines the flag displayed in Lobby, Dashboard, and shareable card.</li>
+          <li>After successful join → enter <b>Lobby Page (4)</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 4 ================= -->
+    <div class="page" data-page="4">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <div class="wf-row">
+            <div class="wf-solid" style="text-align:center;">Room: GOV-4821</div>
+            <div class="wf-solid" style="text-align:center;">8 / 12 joined</div>
+          </div>
+          <p class="wf-eyebrow">Players in Lobby</p>
+          <div class="lobby-players-grid">
+            <div class="wf-box lobby-player">🇮🇩<br>Andi</div>
+            <div class="wf-box lobby-player">🇹🇭<br>Kanya</div>
+            <div class="wf-box lobby-player">🇲🇾<br>Hafiz</div>
+            <div class="wf-box lobby-player">🇵🇭<br>Maria</div>
+            <div class="wf-box lobby-player">🇻🇳<br>Linh</div>
+            <div class="wf-box lobby-player">🇸🇬<br>Wei</div>
+            <div class="wf-box lobby-player">🇰🇭<br>Sok</div>
+            <div class="wf-box lobby-player">🇱🇦<br>Bounmy</div>
+          </div>
+          <div class="wf-box" style="text-align:center;">⏳ Waiting for facilitator to start the session...</div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-btn-primary">Start Game</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>4. Lobby Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Player view: read-only roster + "waiting" status.</li>
+          <li>Facilitator view: same roster + <b>Start Game</b> button (enabled if 8–12 players).</li>
+          <li>When Start Game is pressed: run role assignment → broadcast redirect all clients to <b>Role Reveal Page (5)</b>.</li>
+          <li>Consider displaying a short summary of game rules/flow in the lobby (optional, helps new players).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 5 ================= -->
+    <div class="page" data-page="5">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <div class="wf-secret" style="text-align:center;">🔒 Private screen — do not show to other players</div>
+          <div style="text-align:center; margin-top:6px;">
+            <div class="wf-solid" style="display:inline-block; width:48px; height:48px; border-radius:50%; line-height:48px;">👤</div>
+          </div>
+          <p class="wf-title" style="text-align:center;">MAYOR</p>
+          <p class="wf-eyebrow">Description</p>
+          <div class="wf-box">Represents the local government and serves as the primary decision-maker responsible for balancing competing interests.</div>
+          <p class="wf-eyebrow">Your Objective</p>
+          <div class="wf-box">Maintain public trust while achieving economic development, social welfare, and sustainable governance.</div>
+          <p class="wf-eyebrow">🔒 Secret Information</p>
+          <div class="wf-secret">A close ally in the city council has privately urged you to favor decisions that align with their business interests...</div>
+          <div style="height:12px;"></div>
+          <div class="wf-btn-primary">Continue</div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>5. Role Reveal Page</h2><span class="badge badge-player">🔒 Private — Player Only</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Role content: Description &amp; Objective from Section B.1; Secret Information from Section A table.</li>
+          <li>Role assignment is done <b>once</b> when the session starts, following the Role Distribution Table (Section A.3) based on the final player count.</li>
+          <li>After "Continue" → player enters holding state, waiting for facilitator to open <b>Scenario Page (6)</b>.</li>
+          <li>Consider different icons/avatars per role to help with visual identification.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 6 ================= -->
+    <div class="page" data-page="6">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <span class="progress-pill">Scenario 1 / 10</span>
+          <p class="wf-title">New Industrial Zone</p>
+          <div class="wf-box">A consortium of domestic and foreign companies proposes building a new industrial zone... (Description)</div>
+          <p class="wf-eyebrow">The Challenge</p>
+          <div class="wf-box">Concerns about environmental impact, land acquisition, displacement, and transparency.</div>
+          <p class="wf-eyebrow">Options</p>
+          <div class="option-card"><div class="option-letter">A</div><div class="option-body"><b>Fast-Track Approval</b>Approve immediately, minimal review.</div></div>
+          <div class="option-card"><div class="option-letter">B</div><div class="option-body"><b>Balanced Development Plan</b>Approve with EIA, consultation &amp; transparency.</div></div>
+          <div class="option-card"><div class="option-letter">C</div><div class="option-body"><b>Community &amp; Environment First</b>Reject project, preserve area.</div></div>
+          <div class="wf-solid" style="text-align:center;">▾ View Stakeholder Positions</div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-row"><div class="wf-solid" style="text-align:center;">Timer: 5 / 6 / 7 / 8 min ▾</div></div>
+            <div class="wf-btn-primary">Start Discussion Timer</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>6. Scenario Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Content from Section C (Scenarios 1–3 exist, Scenarios 4–10 follow same template).</li>
+          <li>"Stakeholder Positions" as accordion/expand — optional to read before discussion.</li>
+          <li>Facilitator selects discussion duration (5–8 mins) then presses Start → all clients move to <b>Discussion Timer Page (7)</b>.</li>
+          <li>Each Option card shows summary; Advantages/Risks details & indicator changes are <b>not</b> displayed here.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 7 ================= -->
+    <div class="page" data-page="7">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-sub" style="text-align:center;">Scenario 1: New Industrial Zone</p>
+          <p class="wf-eyebrow" style="text-align:center; margin-top:10px;">Discussion Phase</p>
+          <div class="wf-box" style="text-align:center; font-size:34px; font-weight:800; color:var(--ink); padding:18px;">05:00</div>
+          <div class="wf-box" style="text-align:center;">💬 Discuss face-to-face. Decide together as a group.</div>
+          <p class="wf-eyebrow">Options Recap</p>
+          <div class="options-grid">
+            <div class="wf-box" style="text-align:center;">A: Fast-Track</div>
+            <div class="wf-box" style="text-align:center;">B: Balanced Plan</div>
+            <div class="wf-box" style="text-align:center;">C: Protect Area</div>
+          </div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-row">
+              <div class="wf-solid" style="text-align:center;">-1 min</div>
+              <div class="wf-solid" style="text-align:center;">⏸ Pause</div>
+              <div class="wf-solid" style="text-align:center;">+1 min</div>
+            </div>
+            <div class="wf-btn-primary">End Discussion</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>7. Discussion Timer Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Timer managed server-side (Socket.io broadcast every second) for synchronization.</li>
+          <li>Facilitator can pause/extend (+/-1 min); player view shows only timer + recap, without controls.</li>
+          <li>When timer = 0 OR facilitator presses "End Discussion" → all players are redirected to <b>Voting Page (8)</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 8 ================= -->
+    <div class="page" data-page="8">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title">Cast Your Vote</p>
+          <p class="wf-sub" id="voting-scenario-name">Scenario 1: New Industrial Zone</p>
+          <div class="option-card" onclick="selectOption(0)" id="opt-0"><div class="option-letter">A</div><div class="option-body"><b id="opt-text-0">Fast-Track Approval</b></div></div>
+          <div class="option-card" onclick="selectOption(1)" id="opt-1"><div class="option-letter">B</div><div class="option-body"><b id="opt-text-1">Balanced Development Plan</b></div></div>
+          <div class="option-card" onclick="selectOption(2)" id="opt-2"><div class="option-letter">C</div><div class="option-body"><b id="opt-text-2">Community &amp; Environment First</b></div></div>
+          <div style="height:12px;"></div>
+          <div class="wf-btn-primary" id="btn-submit-vote" onclick="confirmVote()">Submit Vote</div>
+          <div class="wf-box" id="vote-success-msg" style="text-align:center; display:none;">✓ Vote submitted. Waiting for others (6/10)</div>
+          <p class="small" style="text-align:center;">Your vote is private until the Mayor reviews the results.</p>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>8. Voting Page</h2><span class="badge badge-player">🔒 Private — Player Only</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Players can change choices before pressing Submit; after Submit, card becomes disabled/greyed.</li>
+          <li>Individual vote results <b>remain hidden</b> from other players — only aggregate (number who have voted) is shown.</li>
+          <li>After all players submit → Mayor is redirected to <b>Mayor Decision Page (9)</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 9 ================= -->
+    <div class="page" data-page="9">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title">Mayor's Decision</p>
+          <p class="wf-eyebrow">Vote Results</p>
+          <div class="vote-row"><span class="vote-label">A: Fast-Track</span><div class="vote-track"><div class="vote-fill" style="width:30%;"></div></div><span class="vote-count">3 votes</span></div>
+          <div class="vote-row"><span class="vote-label">B: Balanced</span><div class="vote-track"><div class="vote-fill" style="width:50%; background:var(--accent);"></div></div><span class="vote-count">5 votes</span></div>
+          <div class="vote-row"><span class="vote-label">C: Protect</span><div class="vote-track"><div class="vote-fill" style="width:20%;"></div></div><span class="vote-count">2 votes</span></div>
+          <div style="height:10px;"></div>
+          <div class="wf-btn-primary">Accept Majority</div>
+          <div class="wf-box">If tied: "Tie detected — choose freely" + selector A/B/C (Mayor chooses freely)</div>
+          <div class="fac-block">
+            <span class="fac-tag">Mayor Only</span>
+            <div class="wf-solid" style="text-align:center;">☐ Use Veto Power</div>
+            <div class="wf-box">Justification (1–2 sentences) — required if Veto is active</div>
+            <div class="wf-btn-primary">Confirm Decision</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>9. Mayor Decision Page</h2><span class="badge badge-facilitator">Mayor View (others see waiting screen)</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li><b>Tie logic:</b> if 2+ options have same highest vote count, "Accept Majority" button is hidden.</li>
+          <li><b>Veto:</b> "Use Veto Power" toggle opens justification textarea.</li>
+          <li>Non-Mayor players see read-only version: vote tally + message "Waiting for Mayor's decision...".</li>
+          <li>Final option determines indicator change table used in <b>Outcome Page (10)</b>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 10 ================= -->
+    <div class="page" data-page="10">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title">Outcome — Option B Selected</p>
+          <div class="wf-box">The Mayor chose: <b>Balanced Development Plan</b>. (If veto: show justification text as well)</div>
+          <p class="wf-eyebrow">Indicator Changes</p>
+          <div class="wf-solid">
+            <div class="delta-row"><span>Economic Growth</span><span>50 → 62 <span class="delta-up">(+12)</span></span></div>
+            <div class="delta-row"><span>Government Budget</span><span>50 → 58 <span class="delta-up">(+8)</span></span></div>
+            <div class="delta-row"><span>People Welfare</span><span>50 → 60 <span class="delta-up">(+10)</span></span></div>
+            <div class="delta-row"><span>Public Trust</span><span>50 → 65 <span class="delta-up">(+15)</span></span></div>
+            <div class="delta-row"><span>Environmental Quality</span><span>50 → 45 <span class="delta-down">(-5)</span></span></div>
+            <div class="delta-row"><span>Transparency</span><span>50 → 70 <span class="delta-up">(+20)</span></span></div>
+          </div>
+          <p class="wf-eyebrow">✅ Advantages</p>
+          <div class="wf-box">Economic growth still occurs. Community concerns addressed. Environmental risks reduced.</div>
+          <p class="wf-eyebrow">⚠️ Risks</p>
+          <div class="wf-box" style="border-color:var(--danger); color:var(--danger);">Potential for public backlash if benefits are not clearly communicated.</div>
+          <p class="wf-eyebrow">💡 Educational Reflection</p>
+          <div class="wf-box">Balancing growth and sustainability is key. Transparent decision-making increases public trust.</div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-btn-primary">View City Dashboard</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>10. Outcome Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>Indicator value = previous cumulative value + delta from chosen option table (Section C), clamped 0–100.</li>
+          <li>Always display all 6 indicators even if delta = 0.</li>
+          <li>Advantages / Risks / Educational Reflection text is taken directly from the chosen Scenario+Option content.</li>
+          <li>If the Mayor uses Veto, display the option chosen by the Mayor (instead of the voting result) along with their justification.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 11 ================= -->
+    <div class="page" data-page="11">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <div class="wf-row">
+            <div class="wf-title" style="font-size:16px;">City Status</div>
+            <span class="progress-pill" style="margin-left:auto;">Scenario 1 / 10 done</span>
+          </div>
+          <div class="wf-box" style="text-align:center; padding:20px;">[ City Visual — reflecting current city condition ]</div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">Economic Growth</span><span class="meter-val" id="val-economic">62</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-economic" style="width:62%;"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">Government Budget</span><span class="meter-val" id="val-budget">58</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-budget" style="width:58%;"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">People Welfare</span><span class="meter-val" id="val-welfare">60</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-welfare" style="width:60%;"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">Public Trust</span><span class="meter-val" id="val-trust">65</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-trust" style="width:65%;"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">Environmental Quality</span><span class="meter-val" id="val-environment">45</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-environment" style="width:45%;"></div></div>
+          </div>
+          <div class="meter">
+            <div class="meter-header"><span class="meter-label">Transparency</span><span class="meter-val" id="val-transparency">70</span></div>
+            <div class="meter-track"><div class="meter-fill" id="meter-transparency" style="width:70%;"></div></div>
+          </div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-btn-primary">Next Scenario</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>11. City Dashboard Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>6 meters always rendered 0–100 (clamped). Bar color can be based on thresholds: e.g., red &lt;30, yellow 30–69, green ≥70 (implementation detail, not mandatory from GDD).</li>
+          <li>"City Visual" is nice-to-have — illustration/icon set that changes according to the average of indicators (not a core requirement).</li>
+          <li>"Next Scenario" button → returns to Scenario Page (6) for the next scenario. After the last scenario, the button changes to "View Final Results" → Final Reflection Page (12).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= PAGE 12 ================= -->
+    <div class="page" data-page="12">
+      <div class="frame-col">
+        <div class="frame"><div class="screen"><div class="notch"></div><div class="screen-content">
+          <p class="wf-title" style="text-align:center;">Final Results</p>
+          <div class="wf-box" style="text-align:center;">
+            <p class="wf-title" style="margin:0;">🏅 Good Governance City</p>
+            <div class="wf-row" style="margin:10px 0;">
+              <div class="score-box"><span class="num">78</span><span class="lbl">FPS</span></div>
+              <div class="score-box"><span class="num">82</span><span class="lbl">GQS</span></div>
+              <div class="score-box"><span class="num">74</span><span class="lbl">SS</span></div>
+            </div>
+            <div class="wf-solid">[ QR Code ]</div>
+            <p class="small" style="margin:5px 0 0;">gov-sim.io/results/xyz</p>
+          </div>
+          <p class="wf-eyebrow">Who Benefited Most?</p>
+          <div class="wf-solid">
+            <div class="delta-row"><span>Mayor</span><span class="delta-up">✓ Met</span></div>
+            <div class="delta-row"><span>Journalist</span><span class="delta-up">✓ Met</span></div>
+            <div class="delta-row"><span>Investor</span><span class="delta-down">✗ Not met</span></div>
+            <div class="small" style="font-size:10px; color:var(--muted);">*computed at runtime</div>
+            <div class="delta-row"><span>Environmentalist</span><span class="delta-up">✓ Met</span></div>
+            <div class="delta-row"><span>Business Owner</span><span class="delta-up">✓ Met</span></div>
+            <div class="delta-row"><span>Teacher</span><span class="delta-down">✗ Not met</span></div>
+            <div class="delta-row"><span>Doctor</span><span class="delta-up">✓ Met</span></div>
+            <div class="delta-row"><span>Farmer</span><span class="delta-down">✗ Not met</span></div>
+          </div>
+          <div style="height:12px;"></div>
+          <div class="wf-row">
+            <div class="wf-btn">Download PNG</div>
+            <div class="wf-btn">Copy Link</div>
+          </div>
+          <div class="fac-block">
+            <span class="fac-tag">Facilitator Control</span>
+            <div class="wf-btn">Restart Game</div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="notes-col">
+        <div class="page-meta"><h2>12. Final Reflection Page</h2><span class="badge badge-shared">Shared — Player &amp; Facilitator</span></div>
+        <h3>Developer Notes</h3>
+        <ul>
+          <li>FPS, GQS, SS calculated via Section D.1 formula, all clamped 0–100.</li>
+          <li>Archetype matching follows Section D.3 priority order — max 3 badges displayed.</li>
+          <li>"Who Benefited Most" is calculated from role thresholds (Section B.2) — informational/educational only (not win/loss).</li>
+          <li>Shareable card: export PNG (via canvas) or generate via server, including City Archetype, FPS, GQS, and SS.</li>
+          <li>"Restart Game" for facilitator only — resets indicators to 50 and either starts a new session or returns to Lobby (to be confirmed).</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Game State Engine
+  let gameState = {
+    currentScenario: 0,
+    selectedOption: null,
+    indicators: {
+      economic: 50,
+      budget: 50,
+      welfare: 50,
+      trust: 50,
+      environment: 50,
+      transparency: 50
+    }
+  };
+
+  const scenarios = [
+    {
+      id: 1,
+      name: "New Industrial Zone",
+      options: [
+        { id: 'A', name: "Fast-Track Approval", deltas: { economic: 15, budget: 10, welfare: -5, trust: -10, environment: -15, transparency: -10 } },
+        { id: 'B', name: "Balanced Development Plan", deltas: { economic: 10, budget: 5, welfare: 5, trust: 10, environment: -5, transparency: 15 } },
+        { id: 'C', name: "Community First", deltas: { economic: -5, budget: -5, welfare: 15, trust: 15, environment: 10, transparency: 10 } }
+      ]
+    }
+  ];
+
+  function selectOption(index) {
+    gameState.selectedOption = index;
+    // Update UI - only for cards in the current active page
+    const activePage = document.querySelector('.page.active');
+    activePage.querySelectorAll('.option-card').forEach((card, i) => {
+      card.classList.toggle('option-selected', i === index);
+    });
+  }
+
+  function confirmVote() {
+    if (gameState.selectedOption === null) {
+      alert("Please select an option first!");
+      return;
+    }
+
+    const scenario = scenarios[gameState.currentScenario];
+    const option = scenario.options[gameState.selectedOption];
+    
+    // Apply Deltas
+    for (const [key, delta] of Object.entries(option.deltas)) {
+      gameState.indicators[key] += delta;
+    }
+
+    updateMeters();
+
+    // Show success message and move to next logic (Outcome)
+    document.getElementById('btn-submit-vote').style.display = 'none';
+    document.getElementById('vote-success-msg').style.display = 'block';
+
+    // Simulate delay for mayor decision
+    setTimeout(() => {
+      showPage(10); // Go to Outcome Page
+    }, 1500);
+  }
+
+  function updateMeters() {
+    const indicators = gameState.indicators;
+    for (const [key, value] of Object.entries(indicators)) {
+      const clampedValue = Math.max(0, Math.min(100, value));
+      const meterEl = document.getElementById('meter-' + key);
+      const valEl = document.getElementById('val-' + key);
+
+      if (meterEl && valEl) {
+        // Update Text
+        valEl.textContent = clampedValue;
+        
+        // Update Bar Width
+        meterEl.style.width = clampedValue + '%';
+
+        // Update Color Thresholds
+        meterEl.classList.remove('low', 'mid', 'high');
+        if (clampedValue < 30) {
+          meterEl.classList.add('low');
+        } else if (clampedValue >= 70) {
+          meterEl.classList.add('high');
+        } else {
+          meterEl.classList.add('mid');
+        }
+      }
+    }
+  }
+
+  // Initialize meters on load
+  window.addEventListener('DOMContentLoaded', updateMeters);
+
+  function showPage(n){
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.dataset.page == n));
+    document.querySelectorAll('.sub-item, .menu-item').forEach(t => t.classList.remove('active'));
+    
+    // Highlight specific part or chapter item
+    const targetSubItem = document.querySelector(`.sub-item[onclick^="showPage(${n})"]`);
+    if(targetSubItem) targetSubItem.classList.add('active');
+    
+    const targetMenuItem = document.querySelector(`.menu-item[onclick^="showPage(${n})"]`);
+    if(targetMenuItem) targetMenuItem.classList.add('active');
+  }
+
+  function toggleGroup(id) {
+    // Close all other groups
+    document.querySelectorAll('.menu-group').forEach(group => {
+      if (group.id !== 'group-' + id) {
+        group.classList.remove('open');
+      }
+    });
+    
+    // Toggle clicked group
+    const el = document.getElementById('group-' + id);
+    el.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
